@@ -1,0 +1,40 @@
+Crowdstrike Alert Dashboard
+
+Crowdstrike Alert Type
+_sourceCategory=*crowdstrike*
+| parse field=_raw "\"eventType\":\"*\"" as eventType
+| count by eventType
+
+Alert Type Distribution
+_sourceCategory=*crowdstrike*
+| parse field=_raw "\"eventType\":\"*\"" as eventType
+| count by eventType
+| sort by _count desc
+
+Alerts Over Time
+_sourceCategory=*crowdstrike*
+| parse field=_raw "\"eventType\":\"*\"" as eventType
+| parse field=_raw "\"received_time\":\"*\"" as received_time
+| timeslice 1h
+| count by _timeslice, eventType
+| sort by _timeslice
+
+API Clients
+_sourceCategory=*crowdstrike*
+| parse field=_raw "\"eventType\":\"*\"" as eventType
+| parse field=_raw "\"APIClientID\":\"*\"" as APIClientID
+| count by eventType, APIClientID
+| sort by _count desc
+
+API Status Code
+_sourceCategory=*crowdstrike*
+| parse field=_raw "\"eventType\":\"*\"" as eventType
+| parse field=_raw "\"status_code\":\"*\"" as status_code
+| count by eventType, status_code
+| sort by _count desc
+
+User Agent Breakdown
+_sourceCategory=*crowdstrike*
+| parse field=_raw "\"user_agent\":\"*\"" as user_agent
+| count by user_agent
+| sort by _count desc
